@@ -47,6 +47,7 @@ class GeoPackage private constructor(
     val database: SqliteDatabase,
     private val contentRows: List<GeoPackageContent>,
     private val srs: Map<Long, GeoPackageSpatialRefSys>,
+    private val geometryColumnRows: List<GeoPackageGeometryColumn>,
 ) : Closeable {
     /** What the GeoPackage holds, one entry per table. */
     fun contents(): List<GeoPackageContent> = contentRows
@@ -124,6 +125,45 @@ class GeoPackage private constructor(
         return GeoPackageTilePyramid.create(database, content, srs[srsId], bounds, matrices)
     }
 
+    /** The feature tables: every content with a geometry column. */
+    fun featureTables(): List<GeoPackageContent> = contentRows.filter { geometryColumn(it.tableName) != null }
+
+    /** The row of `gpkg_geometry_columns` for [tableName], or null. */
+    fun geometryColumn(tableName: String): GeoPackageGeometryColumn? =
+        geometryColumnRows.find { it.tableName.equals(tableName, ignoreCase = true) }
+
+    /**
+     * The feature table [tableName], or the first feature table when it is
+     * null. Reads the root of its spatial index: call it off the main thread.
+     *
+     * @throws IllegalArgumentException when there is no such table, or its
+     *   features are in a system the map cannot show as it is
+     */
+    fun featureTable(tableName: String? = null): GeoPackageFeatureTable {
+        val tables = featureTables()
+        val content =
+            (
+                if (tableName !=
+                    null
+                ) {
+                    tables.find { it.tableName.equals(tableName, ignoreCase = true) }
+                } else {
+                    tables.firstOrNull()
+                }
+            )
+                ?: throw IllegalArgumentException(
+                    if (tableName !=
+                        null
+                    ) {
+                        "no feature table named $tableName"
+                    } else {
+                        "the GeoPackage has no feature table"
+                    },
+                )
+        val column = geometryColumn(content.tableName)!!
+        return GeoPackageFeatureTable.create(database, content, column, srs[column.srsId])
+    }
+
     override fun close() {
         database.close()
     }
@@ -197,7 +237,23 @@ class GeoPackage private constructor(
                                 definition = v["definition"]?.toString() ?: "undefined",
                             )
                         }.associateBy { it.srsId }
-                return GeoPackage(database, contents, srs)
+                val geometryColumns =
+                    if (database.table("gpkg_geometry_columns") == null) {
+                        emptyList()
+                    } else {
+                        database
+                            .rows("gpkg_geometry_columns")
+                            .map { row ->
+                                val v = row.values
+                                GeoPackageGeometryColumn(
+                                    tableName = v["table_name"].toString(),
+                                    columnName = v["column_name"].toString(),
+                                    geometryTypeName = v["geometry_type_name"]?.toString() ?: "GEOMETRY",
+                                    srsId = num(v["srs_id"])?.toLong() ?: 0,
+                                )
+                            }.toList()
+                    }
+                return GeoPackage(database, contents, srs, geometryColumns)
             } catch (e: Throwable) {
                 database.close()
                 throw e

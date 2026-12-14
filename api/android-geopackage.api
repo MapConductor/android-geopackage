@@ -1,3 +1,16 @@
+public final class com.mapconductor.geopackage.DecodedGeoPackageGeometry {
+  public com.mapconductor.geopackage.DecodedGeoPackageGeometry(int, com.mapconductor.geopackage.GeoPackageEnvelope, com.mapconductor.geopackage.GeoPackageGeometry);
+  public final int getSrsId();
+  public final com.mapconductor.geopackage.GeoPackageEnvelope getEnvelope();
+  public final com.mapconductor.geopackage.GeoPackageGeometry getGeometry();
+  public final int component1();
+  public final com.mapconductor.geopackage.GeoPackageEnvelope component2();
+  public final com.mapconductor.geopackage.GeoPackageGeometry component3();
+  public final com.mapconductor.geopackage.DecodedGeoPackageGeometry copy(int, com.mapconductor.geopackage.GeoPackageEnvelope, com.mapconductor.geopackage.GeoPackageGeometry);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
 public final class com.mapconductor.geopackage.GeoPackage implements java.io.Closeable {
   public static final com.mapconductor.geopackage.GeoPackage$Companion Companion;
   public final com.mapconductor.geopackage.sqlite.SqliteDatabase getDatabase();
@@ -5,13 +18,16 @@ public final class com.mapconductor.geopackage.GeoPackage implements java.io.Clo
   public final com.mapconductor.geopackage.GeoPackageSpatialRefSys spatialRefSys(long);
   public final java.util.List<com.mapconductor.geopackage.GeoPackageContent> tileTables();
   public final com.mapconductor.geopackage.GeoPackageTilePyramid tilePyramid(java.lang.String);
+  public final java.util.List<com.mapconductor.geopackage.GeoPackageContent> featureTables();
+  public final com.mapconductor.geopackage.GeoPackageGeometryColumn geometryColumn(java.lang.String);
+  public final com.mapconductor.geopackage.GeoPackageFeatureTable featureTable(java.lang.String);
   public void close();
   public static final com.mapconductor.geopackage.GeoPackage open(java.lang.String, java.util.Map<java.lang.String, java.lang.String>);
   public static final com.mapconductor.geopackage.GeoPackage open(com.mapconductor.pmtiles.PMTilesByteSource, int, long);
   public static final com.mapconductor.geopackage.GeoPackage open(java.lang.String);
   public static final com.mapconductor.geopackage.GeoPackage open(com.mapconductor.pmtiles.PMTilesByteSource, int);
   public static final com.mapconductor.geopackage.GeoPackage open(com.mapconductor.pmtiles.PMTilesByteSource);
-  public com.mapconductor.geopackage.GeoPackage(com.mapconductor.geopackage.sqlite.SqliteDatabase, java.util.List, java.util.Map, kotlin.jvm.internal.DefaultConstructorMarker);
+  public com.mapconductor.geopackage.GeoPackage(com.mapconductor.geopackage.sqlite.SqliteDatabase, java.util.List, java.util.Map, java.util.List, kotlin.jvm.internal.DefaultConstructorMarker);
 }
 public final class com.mapconductor.geopackage.GeoPackage$Companion {
   public final com.mapconductor.geopackage.GeoPackage open(java.lang.String, java.util.Map<java.lang.String, java.lang.String>);
@@ -54,6 +70,161 @@ public final class com.mapconductor.geopackage.GeoPackageContent {
   public int hashCode();
   public boolean equals(java.lang.Object);
 }
+public final class com.mapconductor.geopackage.GeoPackageEnvelope {
+  public com.mapconductor.geopackage.GeoPackageEnvelope(double, double, double, double);
+  public final double getMinX();
+  public final double getMaxX();
+  public final double getMinY();
+  public final double getMaxY();
+  public final boolean meets(com.mapconductor.geopackage.GeoPackageEnvelope);
+  public final double component1();
+  public final double component2();
+  public final double component3();
+  public final double component4();
+  public final com.mapconductor.geopackage.GeoPackageEnvelope copy(double, double, double, double);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+public final class com.mapconductor.geopackage.GeoPackageFeature {
+  public com.mapconductor.geopackage.GeoPackageFeature(long, com.mapconductor.geopackage.GeoPackageGeometry, java.util.Map<java.lang.String, ? extends java.lang.Object>);
+  public final long getId();
+  public final com.mapconductor.geopackage.GeoPackageGeometry getGeometry();
+  public final java.util.Map<java.lang.String, java.lang.Object> getProperties();
+  public final long component1();
+  public final com.mapconductor.geopackage.GeoPackageGeometry component2();
+  public final java.util.Map<java.lang.String, java.lang.Object> component3();
+  public final com.mapconductor.geopackage.GeoPackageFeature copy(long, com.mapconductor.geopackage.GeoPackageGeometry, java.util.Map<java.lang.String, ? extends java.lang.Object>);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+public final class com.mapconductor.geopackage.GeoPackageFeatureTable {
+  public static final com.mapconductor.geopackage.GeoPackageFeatureTable$Companion Companion;
+  public static final double MAX_LATITUDE;
+  public final com.mapconductor.geopackage.GeoPackageContent getContent();
+  public final com.mapconductor.geopackage.GeoPackageGeometryColumn getGeometryColumn();
+  public final java.util.List<com.mapconductor.geopackage.sqlite.SqliteColumn> getAttributeColumns();
+  public final com.mapconductor.geopackage.GeoPackageRTree getSpatialIndex();
+  public final com.mapconductor.geopackage.GeoPackageLonLatBounds getBounds();
+  public final java.lang.Long getEstimatedCount();
+  public final java.lang.String getTableName();
+  public final java.util.List<com.mapconductor.geopackage.GeoPackageFeature> features(com.mapconductor.geopackage.GeoPackageLonLatBounds);
+  public com.mapconductor.geopackage.GeoPackageFeatureTable(com.mapconductor.geopackage.sqlite.SqliteDatabase, com.mapconductor.geopackage.GeoPackageContent, com.mapconductor.geopackage.GeoPackageGeometryColumn, java.util.List, com.mapconductor.geopackage.GeoPackageRTree, com.mapconductor.geopackage.GeoPackageProjection, java.lang.String, com.mapconductor.geopackage.GeoPackageLonLatBounds, java.lang.Long, kotlin.jvm.internal.DefaultConstructorMarker);
+}
+public final class com.mapconductor.geopackage.GeoPackageFeatureTable$Companion {
+  public final com.mapconductor.geopackage.GeoPackageProjection projectionOf(long, com.mapconductor.geopackage.GeoPackageSpatialRefSys);
+  public final com.mapconductor.geopackage.GeoPackageFeatureTable create(com.mapconductor.geopackage.sqlite.SqliteDatabase, com.mapconductor.geopackage.GeoPackageContent, com.mapconductor.geopackage.GeoPackageGeometryColumn, com.mapconductor.geopackage.GeoPackageSpatialRefSys);
+}
+public interface com.mapconductor.geopackage.GeoPackageGeometry {
+  public static final com.mapconductor.geopackage.GeoPackageGeometry$Companion Companion;
+  public default void forEachPosition(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, kotlin.Unit>);
+  public default com.mapconductor.geopackage.GeoPackageGeometry mapPositions(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, com.mapconductor.geopackage.GeoPackagePosition>);
+  public default com.mapconductor.geopackage.GeoPackageEnvelope envelope();
+  public static com.mapconductor.geopackage.DecodedGeoPackageGeometry decode(byte[]);
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometry$Companion {
+  public final com.mapconductor.geopackage.DecodedGeoPackageGeometry decode(byte[]);
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometry$DefaultImpls {
+  public static void forEachPosition(com.mapconductor.geopackage.GeoPackageGeometry, kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, kotlin.Unit>);
+  public static com.mapconductor.geopackage.GeoPackageGeometry mapPositions(com.mapconductor.geopackage.GeoPackageGeometry, kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, com.mapconductor.geopackage.GeoPackagePosition>);
+  public static com.mapconductor.geopackage.GeoPackageEnvelope envelope(com.mapconductor.geopackage.GeoPackageGeometry);
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometry$GeometryCollection implements com.mapconductor.geopackage.GeoPackageGeometry {
+  public final java.util.List<com.mapconductor.geopackage.GeoPackageGeometry> getGeometries();
+  public final java.util.List<com.mapconductor.geopackage.GeoPackageGeometry> component1();
+  public final com.mapconductor.geopackage.GeoPackageGeometry$GeometryCollection copy(java.util.List<? extends com.mapconductor.geopackage.GeoPackageGeometry>);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public void forEachPosition(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, kotlin.Unit>);
+  public com.mapconductor.geopackage.GeoPackageGeometry mapPositions(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, com.mapconductor.geopackage.GeoPackagePosition>);
+  public com.mapconductor.geopackage.GeoPackageEnvelope envelope();
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometry$LineString implements com.mapconductor.geopackage.GeoPackageGeometry {
+  public final java.util.List<com.mapconductor.geopackage.GeoPackagePosition> getCoordinates();
+  public final java.util.List<com.mapconductor.geopackage.GeoPackagePosition> component1();
+  public final com.mapconductor.geopackage.GeoPackageGeometry$LineString copy(java.util.List<com.mapconductor.geopackage.GeoPackagePosition>);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public void forEachPosition(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, kotlin.Unit>);
+  public com.mapconductor.geopackage.GeoPackageGeometry mapPositions(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, com.mapconductor.geopackage.GeoPackagePosition>);
+  public com.mapconductor.geopackage.GeoPackageEnvelope envelope();
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometry$MultiLineString implements com.mapconductor.geopackage.GeoPackageGeometry {
+  public final java.util.List<java.util.List<com.mapconductor.geopackage.GeoPackagePosition>> getCoordinates();
+  public final java.util.List<java.util.List<com.mapconductor.geopackage.GeoPackagePosition>> component1();
+  public final com.mapconductor.geopackage.GeoPackageGeometry$MultiLineString copy(java.util.List<? extends java.util.List<com.mapconductor.geopackage.GeoPackagePosition>>);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public void forEachPosition(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, kotlin.Unit>);
+  public com.mapconductor.geopackage.GeoPackageGeometry mapPositions(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, com.mapconductor.geopackage.GeoPackagePosition>);
+  public com.mapconductor.geopackage.GeoPackageEnvelope envelope();
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometry$MultiPoint implements com.mapconductor.geopackage.GeoPackageGeometry {
+  public final java.util.List<com.mapconductor.geopackage.GeoPackagePosition> getCoordinates();
+  public final java.util.List<com.mapconductor.geopackage.GeoPackagePosition> component1();
+  public final com.mapconductor.geopackage.GeoPackageGeometry$MultiPoint copy(java.util.List<com.mapconductor.geopackage.GeoPackagePosition>);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public void forEachPosition(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, kotlin.Unit>);
+  public com.mapconductor.geopackage.GeoPackageGeometry mapPositions(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, com.mapconductor.geopackage.GeoPackagePosition>);
+  public com.mapconductor.geopackage.GeoPackageEnvelope envelope();
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometry$MultiPolygon implements com.mapconductor.geopackage.GeoPackageGeometry {
+  public final java.util.List<java.util.List<java.util.List<com.mapconductor.geopackage.GeoPackagePosition>>> getCoordinates();
+  public final java.util.List<java.util.List<java.util.List<com.mapconductor.geopackage.GeoPackagePosition>>> component1();
+  public final com.mapconductor.geopackage.GeoPackageGeometry$MultiPolygon copy(java.util.List<? extends java.util.List<? extends java.util.List<com.mapconductor.geopackage.GeoPackagePosition>>>);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public void forEachPosition(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, kotlin.Unit>);
+  public com.mapconductor.geopackage.GeoPackageGeometry mapPositions(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, com.mapconductor.geopackage.GeoPackagePosition>);
+  public com.mapconductor.geopackage.GeoPackageEnvelope envelope();
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometry$Point implements com.mapconductor.geopackage.GeoPackageGeometry {
+  public final com.mapconductor.geopackage.GeoPackagePosition getCoordinates();
+  public final com.mapconductor.geopackage.GeoPackagePosition component1();
+  public final com.mapconductor.geopackage.GeoPackageGeometry$Point copy(com.mapconductor.geopackage.GeoPackagePosition);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public void forEachPosition(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, kotlin.Unit>);
+  public com.mapconductor.geopackage.GeoPackageGeometry mapPositions(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, com.mapconductor.geopackage.GeoPackagePosition>);
+  public com.mapconductor.geopackage.GeoPackageEnvelope envelope();
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometry$Polygon implements com.mapconductor.geopackage.GeoPackageGeometry {
+  public final java.util.List<java.util.List<com.mapconductor.geopackage.GeoPackagePosition>> getCoordinates();
+  public final java.util.List<java.util.List<com.mapconductor.geopackage.GeoPackagePosition>> component1();
+  public final com.mapconductor.geopackage.GeoPackageGeometry$Polygon copy(java.util.List<? extends java.util.List<com.mapconductor.geopackage.GeoPackagePosition>>);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public void forEachPosition(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, kotlin.Unit>);
+  public com.mapconductor.geopackage.GeoPackageGeometry mapPositions(kotlin.jvm.functions.Function1<? super com.mapconductor.geopackage.GeoPackagePosition, com.mapconductor.geopackage.GeoPackagePosition>);
+  public com.mapconductor.geopackage.GeoPackageEnvelope envelope();
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometryColumn {
+  public com.mapconductor.geopackage.GeoPackageGeometryColumn(java.lang.String, java.lang.String, java.lang.String, long);
+  public final java.lang.String getTableName();
+  public final java.lang.String getColumnName();
+  public final java.lang.String getGeometryTypeName();
+  public final long getSrsId();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final java.lang.String component3();
+  public final long component4();
+  public final com.mapconductor.geopackage.GeoPackageGeometryColumn copy(java.lang.String, java.lang.String, java.lang.String, long);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+public final class com.mapconductor.geopackage.GeoPackageGeometryKt {
+}
 public final class com.mapconductor.geopackage.GeoPackageLatLngBounds {
   public com.mapconductor.geopackage.GeoPackageLatLngBounds(double, double, double, double);
   public final double getWest();
@@ -69,8 +240,69 @@ public final class com.mapconductor.geopackage.GeoPackageLatLngBounds {
   public int hashCode();
   public boolean equals(java.lang.Object);
 }
+public final class com.mapconductor.geopackage.GeoPackageLonLatBounds {
+  public com.mapconductor.geopackage.GeoPackageLonLatBounds(double, double, double, double);
+  public final double getWest();
+  public final double getSouth();
+  public final double getEast();
+  public final double getNorth();
+  public final double component1();
+  public final double component2();
+  public final double component3();
+  public final double component4();
+  public final com.mapconductor.geopackage.GeoPackageLonLatBounds copy(double, double, double, double);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+public final class com.mapconductor.geopackage.GeoPackagePosition {
+  public com.mapconductor.geopackage.GeoPackagePosition(double, double);
+  public final double getX();
+  public final double getY();
+  public final double component1();
+  public final double component2();
+  public final com.mapconductor.geopackage.GeoPackagePosition copy(double, double);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+public final class com.mapconductor.geopackage.GeoPackageProjection extends java.lang.Enum<com.mapconductor.geopackage.GeoPackageProjection> {
+  public static final com.mapconductor.geopackage.GeoPackageProjection LON_LAT;
+  public static final com.mapconductor.geopackage.GeoPackageProjection MERCATOR;
+  public static com.mapconductor.geopackage.GeoPackageProjection[] values();
+  public static com.mapconductor.geopackage.GeoPackageProjection valueOf(java.lang.String);
+  public static kotlin.enums.EnumEntries<com.mapconductor.geopackage.GeoPackageProjection> getEntries();
+}
+public final class com.mapconductor.geopackage.GeoPackageRTree {
+  public static final com.mapconductor.geopackage.GeoPackageRTree$Companion Companion;
+  public final int getDepth();
+  public final int getRootCells();
+  public final int getCapacity();
+  public final double estimateCount();
+  public final java.util.List<java.lang.Long> search(com.mapconductor.geopackage.GeoPackageEnvelope);
+  public static final com.mapconductor.geopackage.GeoPackageRTree open(com.mapconductor.geopackage.sqlite.SqliteDatabase, java.lang.String, java.lang.String);
+  public com.mapconductor.geopackage.GeoPackageRTree(com.mapconductor.geopackage.sqlite.SqliteDatabase, java.lang.String, int, int, int, kotlin.jvm.internal.DefaultConstructorMarker);
+}
+public final class com.mapconductor.geopackage.GeoPackageRTree$Companion {
+  public final com.mapconductor.geopackage.GeoPackageRTree open(com.mapconductor.geopackage.sqlite.SqliteDatabase, java.lang.String, java.lang.String);
+}
 public final class com.mapconductor.geopackage.GeoPackageRasterLayerKt {
   public static final void GeoPackageRasterLayer(com.mapconductor.compose.MapViewScope, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.lang.Integer, float, boolean, int, java.lang.String, kotlin.jvm.functions.Function1<? super java.lang.Throwable, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
+}
+public final class com.mapconductor.geopackage.GeoPackageReads {
+  public static final com.mapconductor.geopackage.GeoPackageReads INSTANCE;
+  public final <T, R> java.util.List<R> all(java.util.List<? extends T>, kotlin.jvm.functions.Function1<? super T, ? extends R>);
+}
+public final class com.mapconductor.geopackage.GeoPackageSkippedTable {
+  public com.mapconductor.geopackage.GeoPackageSkippedTable(java.lang.String, java.lang.String);
+  public final java.lang.String getTableName();
+  public final java.lang.String getReason();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final com.mapconductor.geopackage.GeoPackageSkippedTable copy(java.lang.String, java.lang.String);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
 }
 public final class com.mapconductor.geopackage.GeoPackageSpatialRefSys {
   public com.mapconductor.geopackage.GeoPackageSpatialRefSys(long, java.lang.String, java.lang.String, long, java.lang.String);
@@ -151,6 +383,53 @@ final class com.mapconductor.geopackage.GeoPackageTilePyramid$XyzLevel {
   public final long getMatrixWidth();
   public final long getMatrixHeight();
 }
+public final class com.mapconductor.geopackage.GeoPackageVectorTiles {
+  public static final com.mapconductor.geopackage.GeoPackageVectorTiles$Companion Companion;
+  public static final int TILE_EXTENT;
+  public final java.util.List<com.mapconductor.geopackage.GeoPackageFeatureTable> getTables();
+  public final java.util.List<com.mapconductor.geopackage.GeoPackageSkippedTable> getSkipped();
+  public final java.util.List<java.lang.String> getLayerNames();
+  public final int getMinZoom();
+  public final int getMaxZoom();
+  public final java.lang.Integer minZoomOf(java.lang.String);
+  public final com.mapconductor.geopackage.GeoPackageLonLatBounds getBounds();
+  public final byte[] getTile(int, int, int, java.util.List<java.lang.String>);
+  public final byte[] getTile(int, int, int);
+  public static final com.mapconductor.geopackage.GeoPackageVectorTiles open(com.mapconductor.geopackage.GeoPackage, java.util.List<java.lang.String>);
+  public static final com.mapconductor.geopackage.GeoPackageVectorTiles open(com.mapconductor.geopackage.GeoPackage);
+  public com.mapconductor.geopackage.GeoPackageVectorTiles(java.util.List, java.util.List, java.util.Map, kotlin.jvm.internal.DefaultConstructorMarker);
+}
+public final class com.mapconductor.geopackage.GeoPackageVectorTiles$Companion {
+  public final com.mapconductor.geopackage.GeoPackageVectorTiles open(com.mapconductor.geopackage.GeoPackage, java.util.List<java.lang.String>);
+  public final com.mapconductor.geopackage.GeoPackageVectorTiles open(com.mapconductor.geopackage.GeoPackage);
+}
+final class com.mapconductor.geopackage.GeoPackageVectorTiles$Companion$TileTransform {
+  public final double[] project(com.mapconductor.geopackage.GeoPackagePosition);
+  public final com.mapconductor.geopackage.GeoPackageLonLatBounds area();
+}
+public final class com.mapconductor.geopackage.MvtEncoder {
+  public static final com.mapconductor.geopackage.MvtEncoder INSTANCE;
+  public final byte[] encode(java.util.List<com.mapconductor.geopackage.MvtEncoder$Layer>);
+}
+public final class com.mapconductor.geopackage.MvtEncoder$Feature {
+  public final java.lang.Long getId();
+  public final int getType();
+  public final java.util.List<long[]> getParts();
+  public final java.util.Map<java.lang.String, java.lang.Object> getProperties();
+}
+public final class com.mapconductor.geopackage.MvtEncoder$Layer {
+  public final java.lang.String getName();
+  public final int getExtent();
+  public final java.util.List<com.mapconductor.geopackage.MvtEncoder$Feature> getFeatures();
+}
+final class com.mapconductor.geopackage.MvtEncoder$Writer {
+  public final void varint(long);
+  public final void tag(int, int);
+  public final void double(double);
+  public final void message(int, byte[]);
+  public final void packed(int, java.util.List<java.lang.Long>);
+  public final byte[] finish();
+}
 final class com.mapconductor.geopackage.Opened {
   public static final com.mapconductor.geopackage.Opened$Companion Companion;
   public com.mapconductor.geopackage.Opened(com.mapconductor.geopackage.GeoPackage, com.mapconductor.geopackage.GeoPackageTileProvider, int, java.lang.String);
@@ -162,6 +441,10 @@ final class com.mapconductor.geopackage.Opened {
 }
 public final class com.mapconductor.geopackage.Opened$Companion {
   public final com.mapconductor.geopackage.Opened open(java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.lang.String, java.lang.Integer, java.lang.String);
+}
+final class com.mapconductor.geopackage.WkbReader {
+  public com.mapconductor.geopackage.WkbReader(byte[], int);
+  public final com.mapconductor.geopackage.GeoPackageGeometry geometry();
 }
 final class com.mapconductor.geopackage.sqlite.Kind extends java.lang.Enum<com.mapconductor.geopackage.sqlite.Kind> {
   public static final com.mapconductor.geopackage.sqlite.Kind WORD;
@@ -259,18 +542,21 @@ public final class com.mapconductor.geopackage.sqlite.SqliteDatabase$Companion$l
   public final java.lang.String getSql();
 }
 public final class com.mapconductor.geopackage.sqlite.SqliteFileHeader {
-  public com.mapconductor.geopackage.sqlite.SqliteFileHeader(int, int, java.lang.Long, com.mapconductor.geopackage.sqlite.SqliteTextEncoding, boolean);
+  public com.mapconductor.geopackage.sqlite.SqliteFileHeader(int, int, java.lang.Long, com.mapconductor.geopackage.sqlite.SqliteTextEncoding, boolean, long);
+  public com.mapconductor.geopackage.sqlite.SqliteFileHeader(int, int, java.lang.Long, com.mapconductor.geopackage.sqlite.SqliteTextEncoding, boolean, long, int, kotlin.jvm.internal.DefaultConstructorMarker);
   public final int getPageSize();
   public final int getUsableSize();
   public final java.lang.Long getPageCount();
   public final com.mapconductor.geopackage.sqlite.SqliteTextEncoding getTextEncoding();
   public final boolean getWal();
+  public final long getChangeCounter();
   public final int component1();
   public final int component2();
   public final java.lang.Long component3();
   public final com.mapconductor.geopackage.sqlite.SqliteTextEncoding component4();
   public final boolean component5();
-  public final com.mapconductor.geopackage.sqlite.SqliteFileHeader copy(int, int, java.lang.Long, com.mapconductor.geopackage.sqlite.SqliteTextEncoding, boolean);
+  public final long component6();
+  public final com.mapconductor.geopackage.sqlite.SqliteFileHeader copy(int, int, java.lang.Long, com.mapconductor.geopackage.sqlite.SqliteTextEncoding, boolean, long);
   public java.lang.String toString();
   public int hashCode();
   public boolean equals(java.lang.Object);

@@ -15,6 +15,11 @@ data class SqliteFileHeader(
     val textEncoding: SqliteTextEncoding,
     /** The file was last written in WAL mode; changes not yet checkpointed are not in it. */
     val wal: Boolean,
+    /**
+     * Goes up whenever the file is written outside WAL mode: a cheap way to
+     * tell one version of a file from the next, for cache keys.
+     */
+    val changeCounter: Long = 0,
 )
 
 private val MAGIC = "SQLite format 3\u0000".toByteArray(Charsets.US_ASCII)
@@ -47,7 +52,14 @@ internal fun parseSqliteHeader(bytes: ByteArray): SqliteFileHeader {
     // updated the "version valid for" number to match the change counter.
     val pages = buffer.getInt(28).toLong() and 0xffffffffL
     val pageCount = if (buffer.getInt(24) == buffer.getInt(92) && pages > 0) pages else null
-    return SqliteFileHeader(pageSize, pageSize - reserved, pageCount, textEncoding, readVersion == 2)
+    return SqliteFileHeader(
+        pageSize,
+        pageSize - reserved,
+        pageCount,
+        textEncoding,
+        readVersion == 2,
+        buffer.getInt(24).toLong() and 0xffffffffL,
+    )
 }
 
 /**
