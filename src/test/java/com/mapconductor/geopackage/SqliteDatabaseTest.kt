@@ -223,6 +223,19 @@ class SqliteDatabaseTest {
     }
 
     @Test
+    fun changeCounter_goesUpWithEveryWrite_soItCanKeyCaches() {
+        val counters =
+            listOf(1, 2, 5).map { writes ->
+                Fixture
+                    .build(4096) { db ->
+                        db.exec("CREATE TABLE t (a)")
+                        for (i in 1 until writes) db.exec("INSERT INTO t VALUES ($i)")
+                    }.use { fixture -> SqliteDatabase.open(MemorySource(fixture.bytes)).header.changeCounter }
+            }
+        assertTrue("$counters", counters[0] > 0 && counters[0] < counters[1] && counters[1] < counters[2])
+    }
+
+    @Test
     fun fileThatIsNotSqlite_isRefused() {
         val bytes = "PMTiles".toByteArray().copyOf(200)
         assertThrows(SqliteFormatException::class.java) { SqliteDatabase.open(MemorySource(bytes)) }
