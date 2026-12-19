@@ -287,7 +287,7 @@ public final class com.mapconductor.geopackage.GeoPackageRTree$Companion {
   public final com.mapconductor.geopackage.GeoPackageRTree open(com.mapconductor.geopackage.sqlite.SqliteDatabase, java.lang.String, java.lang.String);
 }
 public final class com.mapconductor.geopackage.GeoPackageRasterLayerKt {
-  public static final void GeoPackageRasterLayer(com.mapconductor.compose.MapViewScope, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.lang.Integer, float, boolean, int, java.lang.String, kotlin.jvm.functions.Function1<? super java.lang.Throwable, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
+  public static final void GeoPackageRasterLayer(com.mapconductor.core.map.MapViewScope, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.lang.Integer, float, boolean, int, java.lang.String, kotlin.jvm.functions.Function1<? super java.lang.Throwable, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
 }
 public final class com.mapconductor.geopackage.GeoPackageReads {
   public static final com.mapconductor.geopackage.GeoPackageReads INSTANCE;
