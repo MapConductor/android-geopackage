@@ -103,6 +103,27 @@ class GeoPackageFeatureTable private constructor(
     }
 
     /**
+     * The features a click at a point hits, at the camera's [zoom]: inside a
+     * polygon, or within [tolerancePx] of a line, a point or an outline (see
+     * [geoPackageGeometryHit]). Reads only the index nodes and rows near the
+     * point. In the table's row order: the last is drawn on top.
+     *
+     * @throws java.io.IOException when the file cannot be read now
+     */
+    fun featuresAt(
+        longitude: Double,
+        latitude: Double,
+        zoom: Double,
+        tolerancePx: Double,
+    ): List<GeoPackageFeature> {
+        val near = features(geoPackageClickBox(longitude, latitude, zoom, tolerancePx))
+        return near.filter { feature ->
+            val geometry = feature.geometry
+            geometry != null && geoPackageGeometryHit(geometry, longitude, latitude, zoom, tolerancePx)
+        }
+    }
+
+    /**
      * A row as a feature; null when a box is given and the geometry's own
      * extent misses it (the index's boxes are a little generous).
      */
