@@ -8,6 +8,7 @@ import com.mapconductor.geopackage.GeoPackageGeometry.MultiPolygon
 import com.mapconductor.geopackage.GeoPackageGeometry.Point
 import com.mapconductor.geopackage.GeoPackageGeometry.Polygon
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
@@ -787,6 +788,55 @@ class GeoPackageFeaturesTest {
             assertThrows(java.io.IOException::class.java) { tiles.getTile(16, 58211, 25806) }
             source.failing = false
             assertTrue(tiles.getTile(16, 58211, 25806).isNotEmpty())
+        }
+    }
+
+    @Test
+    fun aClickWhatItHitsOnScreenAndTheFeaturesAtAPoint() {
+        // Zoom 16 near Tokyo: 1 px is about 0.0000215 degrees of longitude.
+        val z = 16.0
+        val px = 360 / (256 * 2.0.pow(z))
+
+        fun square(
+            x: Double,
+            y: Double,
+            d: Double,
+        ) = listOf(p(x - d, y - d), p(x + d, y - d), p(x + d, y + d), p(x - d, y + d), p(x - d, y - d))
+        val polygon = Polygon(listOf(square(139.7, 35.68, 0.001), square(139.7, 35.68, 0.0003)))
+        val line = LineString(listOf(p(139.71, 35.68), p(139.712, 35.68)))
+        val point = Point(p(139.72, 35.68))
+        // Inside the polygon, not in its hole; near the outline counts, from outside too.
+        assertTrue(geoPackageGeometryHit(polygon, 139.7006, 35.68, z, 8.0))
+        assertFalse(geoPackageGeometryHit(polygon, 139.7, 35.68, z, 8.0))
+        assertTrue(geoPackageGeometryHit(polygon, 139.701 + 5 * px, 35.68, z, 8.0))
+        assertFalse(geoPackageGeometryHit(polygon, 139.701 + 12 * px, 35.68, z, 8.0))
+        // Lines and points: within the tolerance, in screen pixels.
+        assertTrue(geoPackageGeometryHit(line, 139.711, 35.68 + 6 * px * 0.81, z, 8.0))
+        assertFalse(geoPackageGeometryHit(line, 139.711, 35.68 + 12 * px, z, 8.0))
+        assertTrue(geoPackageGeometryHit(point, 139.72 + 7 * px, 35.68, z, 8.0))
+        assertFalse(geoPackageGeometryHit(point, 139.72 + 9 * px, 35.68, z, 8.0))
+        // The same distance in degrees is further on screen at a higher zoom.
+        assertFalse(geoPackageGeometryHit(point, 139.72 + 7 * px, 35.68, z + 1, 8.0))
+        assertTrue(geoPackageGeometryHit(GeometryCollection(listOf(line, point)), 139.72, 35.68, z, 8.0))
+        val box = geoPackageClickBox(139.72, 35.68, z, 8.0)
+        assertTrue(abs(box.east - box.west - 16 * px) < 1e-12 && box.north > 35.68 && box.south < 35.68)
+
+        val rows =
+            listOf(polygon, line, point, Point(p(139.72 + 3 * px, 35.68)))
+                .mapIndexed { i, geometry -> Row(geometry, gpb(geometry), name = "f${i + 1}") }
+        build { db ->
+            featureTable(db, "indexed", rows)
+            featureTable(db, "plain", rows, index = false)
+        }.use { fixture ->
+            val gp = fixture.open()
+            for (name in listOf("indexed", "plain")) {
+                val table = gp.featureTable(name)
+                assertEquals(listOf("f1"), table.featuresAt(139.7006, 35.68, z, 8.0).map { it.properties["name"] })
+                assertEquals(emptyList<Long>(), table.featuresAt(139.7, 35.68, z, 8.0).map { it.id })
+                // Two points close together: both, in row order (the last is drawn on top).
+                assertEquals(listOf(3L, 4L), table.featuresAt(139.72 + px, 35.68, z, 8.0).map { it.id })
+                assertEquals(listOf(2L), table.featuresAt(139.711, 35.68, z, 8.0).map { it.id })
+            }
         }
     }
 

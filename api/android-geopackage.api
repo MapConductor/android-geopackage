@@ -110,6 +110,7 @@ public final class com.mapconductor.geopackage.GeoPackageFeatureTable {
   public final java.lang.Long getEstimatedCount();
   public final java.lang.String getTableName();
   public final java.util.List<com.mapconductor.geopackage.GeoPackageFeature> features(com.mapconductor.geopackage.GeoPackageLonLatBounds);
+  public final java.util.List<com.mapconductor.geopackage.GeoPackageFeature> featuresAt(double, double, double, double);
   public com.mapconductor.geopackage.GeoPackageFeatureTable(com.mapconductor.geopackage.sqlite.SqliteDatabase, com.mapconductor.geopackage.GeoPackageContent, com.mapconductor.geopackage.GeoPackageGeometryColumn, java.util.List, com.mapconductor.geopackage.GeoPackageRTree, com.mapconductor.geopackage.GeoPackageProjection, java.lang.String, com.mapconductor.geopackage.GeoPackageLonLatBounds, java.lang.Long, kotlin.jvm.internal.DefaultConstructorMarker);
 }
 public final class com.mapconductor.geopackage.GeoPackageFeatureTable$Companion {
@@ -224,6 +225,10 @@ public final class com.mapconductor.geopackage.GeoPackageGeometryColumn {
   public boolean equals(java.lang.Object);
 }
 public final class com.mapconductor.geopackage.GeoPackageGeometryKt {
+}
+public final class com.mapconductor.geopackage.GeoPackageHitTest {
+  public static final boolean geoPackageGeometryHit(com.mapconductor.geopackage.GeoPackageGeometry, double, double, double, double);
+  public static final com.mapconductor.geopackage.GeoPackageLonLatBounds geoPackageClickBox(double, double, double, double);
 }
 public final class com.mapconductor.geopackage.GeoPackageLatLngBounds {
   public com.mapconductor.geopackage.GeoPackageLatLngBounds(double, double, double, double);
